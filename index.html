@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nscale · Bhanu Kumar · Proof of Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #09090E;
+  --surface: #0F1117;
+  --surface2: #161B27;
+  --border: #1E2535;
+  --accent: #00C2CB;
+  --accent2: #3B8BFF;
+  --t1: #EFF1F8;
+  --t2: #9198AB;
+  --t3: #555D72;
+  --green: #22C55E;
+  --amber: #F59E0B;
+  --display: 'Bebas Neue', sans-serif;
+  --body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--t1);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 60px;
+  background: rgba(9,9,14,0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--t2);
+  letter-spacing: 0.08em;
+}
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 28px; }
+.nav-links a {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t3);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--t1); }
+.nav-cta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  text-decoration: none;
+  border: 1px solid rgba(0,194,203,0.3);
+  padding: 6px 14px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.nav-cta:hover { background: rgba(0,194,203,0.08); }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 40px 0;
+  padding-top: 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(30,37,53,0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30,37,53,0.4) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 40%, transparent 100%);
+  pointer-events: none;
+}
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,194,203,0.07) 0%, transparent 70%);
+  top: 15%; left: 50%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.hero-top {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 64px;
+  align-items: start;
+  padding: 60px 0 40px;
+}
+
+.hero-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--accent);
+}
+h1 {
+  font-family: var(--display);
+  font-size: clamp(48px, 5.5vw, 78px);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  color: var(--t1);
+  margin-bottom: 24px;
+}
+h1 .hl { color: var(--accent); }
+.hero-sub {
+  font-size: 15px;
+  color: var(--t2);
+  line-height: 1.7;
+  max-width: 400px;
+  margin-bottom: 32px;
+}
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  color: var(--t3);
+}
+
+/* ---- HERO RIGHT: Buyer Journey Map ---- */
+.hero-artifact {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.artifact-header {
+  display: flex; align-items: center; gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface2);
+}
+.artifact-dots { display: flex; gap: 6px; }
+.artifact-dots span {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border);
+}
+.artifact-title {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--t3);
+}
+
+/* buyer journey columns */
+.journey-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  min-height: 320px;
+}
+.journey-col {
+  padding: 20px 18px;
+  border-right: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.18s;
+  position: relative;
+}
+.journey-col:last-child { border-right: none; }
+.journey-col:hover,
+.journey-col.active { background: rgba(0,194,203,0.04); }
+.journey-col.active .jcol-stage-line { background: var(--accent); }
+
+.jcol-stage {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--t3); margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.jcol-stage-line {
+  flex: 1; height: 1px;
+  background: var(--border);
+  transition: background 0.18s;
+}
+.jcol-stage-num {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: var(--t3);
+  flex-shrink: 0;
+  transition: all 0.18s;
+}
+.journey-col.active .jcol-stage-num {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+.jcol-label {
+  font-family: var(--display); font-size: 16px;
+  letter-spacing: 0.04em; color: var(--t1);
+  margin-bottom: 12px; line-height: 1.1;
+}
+.jcol-products { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.jcol-product {
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 10px;
+  color: var(--t3);
+  padding: 5px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  transition: all 0.15s;
+}
+.jcol-product .prod-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--border); flex-shrink: 0;
+  transition: background 0.15s;
+}
+.journey-col.active .jcol-product {
+  border-color: rgba(0,194,203,0.25);
+  color: var(--t2);
+}
+.journey-col.active .jcol-product .prod-dot { background: var(--accent); }
+
+.jcol-buyer {
+  font-size: 12px; color: var(--t3); line-height: 1.5;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.jcol-buyer strong { color: var(--t2); display: block; margin-bottom: 4px; font-size: 11px; }
+
+/* detail panel */
+.journey-detail {
+  border-top: 1px solid var(--border);
+  padding: 16px 20px;
+  background: var(--surface2);
+  min-height: 80px;
+  transition: all 0.2s;
+}
+.jd-label {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 6px;
+}
+.jd-text { font-size: 12px; color: var(--t2); line-height: 1.6; }
+
+/* HERO STRIP */
+.hero-strip {
+  position: relative; z-index: 2;
+  max-width: 1100px; margin: 0 auto; width: 100%;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.strip-item {
+  padding: 22px 28px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.strip-num {
+  font-family: var(--display);
+  font-size: 30px;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.strip-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t3);
+}
+
+/* SECTIONS */
+section { padding: 100px 40px; }
+.wrap { max-width: 1100px; margin: 0 auto; }
+.sec-eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 20px;
+}
+.sec-eyebrow-line { width: 24px; height: 1px; background: var(--accent); }
+h2 {
+  font-family: var(--display);
+  font-size: clamp(34px, 3.8vw, 54px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--t1);
+  margin-bottom: 16px;
+}
+.sec-sub {
+  font-size: 15px;
+  color: var(--t2);
+  max-width: 600px;
+  line-height: 1.7;
+  margin-bottom: 56px;
+}
+
+/* MESSAGING AUDIT */
+#messaging { background: var(--bg); }
+.msg-tabs {
+  display: flex; gap: 0;
+  border: 1px solid var(--border); border-radius: 6px;
+  overflow: hidden; margin-bottom: 32px; width: fit-content;
+}
+.msg-tab {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 10px 20px; cursor: pointer;
+  color: var(--t3); background: var(--surface);
+  border: none; outline: none;
+  transition: all 0.2s;
+}
+.msg-tab.active { background: var(--surface2); color: var(--t1); }
+
+.msg-panel { display: none; }
+.msg-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+.msg-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+}
+.msg-card-label {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 6px;
+}
+.label-before { color: var(--t3); }
+.label-after { color: var(--accent); }
+.label-dot { width: 6px; height: 6px; border-radius: 50%; }
+.msg-headline {
+  font-family: var(--display);
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  color: var(--t1);
+  line-height: 1.05;
+  margin-bottom: 12px;
+}
+.msg-body { font-size: 14px; color: var(--t2); line-height: 1.65; margin-bottom: 16px; }
+.msg-why {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--t3); line-height: 1.5;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.msg-why strong { color: var(--t2); }
+
+/* GTM */
+#gtm { background: var(--surface); }
+.gtm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.gtm-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px;
+}
+.gtm-card-num {
+  font-family: var(--display);
+  font-size: 13px; color: var(--accent);
+  letter-spacing: 0.1em; margin-bottom: 14px;
+}
+.gtm-card h3 {
+  font-family: var(--display);
+  font-size: 21px; letter-spacing: 0.04em;
+  color: var(--t1); margin-bottom: 12px;
+}
+.gtm-card p { font-size: 14px; color: var(--t2); line-height: 1.65; margin-bottom: 16px; }
+.gtm-pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.gtm-pill {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.04em;
+  padding: 3px 8px; border-radius: 3px;
+  background: var(--surface2); color: var(--t3);
+  border: 1px solid var(--border);
+}
+
+/* PERSONAS */
+#personas { background: var(--bg); }
+.persona-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border-radius: 8px; overflow: hidden; }
+.persona-card {
+  background: var(--surface);
+  padding: 28px;
+}
+.persona-role {
+  font-family: var(--display); font-size: 20px;
+  letter-spacing: 0.04em; color: var(--t1);
+  margin-bottom: 6px; line-height: 1.1;
+}
+.persona-tag {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 20px;
+  display: block;
+}
+.persona-field { margin-bottom: 16px; }
+.persona-field-label {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--t3); margin-bottom: 6px; display: block;
+}
+.persona-field p { font-size: 13px; color: var(--t2); line-height: 1.6; }
+.persona-proof-list { list-style: none; }
+.persona-proof-list li {
+  font-size: 13px; color: var(--t2);
+  padding: 4px 0; display: flex; align-items: flex-start; gap: 8px;
+  line-height: 1.5;
+}
+.persona-proof-list li::before { content: '·'; color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+
+/* COMPETITIVE */
+#competitive { background: var(--surface); }
+.comp-table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead tr { border-bottom: 1px solid var(--border); }
+th {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--t3); padding: 12px 14px; text-align: left;
+  font-weight: 400;
+}
+td {
+  padding: 14px 14px;
+  border-bottom: 1px solid rgba(30,37,53,0.6);
+  color: var(--t2); vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+.comp-name { color: var(--t1); font-weight: 500; font-size: 13px; }
+.comp-ns { background: rgba(0,194,203,0.04); }
+.comp-ns .comp-name { color: var(--accent); }
+.check { color: var(--green); }
+.cross { color: var(--t3); }
+.partial { color: var(--amber); }
+.comp-note { font-size: 11px; color: var(--t3); margin-top: 4px; display: block; line-height: 1.5; }
+.pmm-response { font-size: 12px; color: var(--t2); line-height: 1.6; }
+.pmm-response strong { color: var(--t1); display: block; margin-bottom: 3px; font-size: 11px; font-family: var(--mono); letter-spacing: 0.04em; }
+
+/* ENABLEMENT */
+#enablement { background: var(--bg); }
+.enab-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border-radius: 8px; overflow: hidden; }
+.enab-card { background: var(--surface); padding: 28px; }
+.enab-icon {
+  font-size: 16px; margin-bottom: 16px;
+  width: 38px; height: 38px; border-radius: 6px;
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+}
+.enab-card h3 {
+  font-family: var(--display); font-size: 18px;
+  letter-spacing: 0.04em; color: var(--t1); margin-bottom: 10px;
+}
+.enab-card p { font-size: 13px; color: var(--t2); line-height: 1.65; margin-bottom: 14px; }
+.enab-items { list-style: none; }
+.enab-items li {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--t3); padding: 5px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 8px; line-height: 1.5;
+}
+.enab-items li:last-child { border-bottom: none; }
+.enab-items li::before { content: '›'; color: var(--accent); flex-shrink: 0; }
+
+/* LAUNCH */
+#launch { background: var(--surface); }
+.launch-timeline { display: flex; flex-direction: column; gap: 0; }
+.lt-item {
+  display: grid; grid-template-columns: 130px 1px 1fr;
+  gap: 0 24px;
+  padding-bottom: 40px;
+}
+.lt-item:last-child { padding-bottom: 0; }
+.lt-phase {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--t3); padding-top: 4px; text-align: right;
+}
+.lt-line { position: relative; background: var(--border); }
+.lt-dot {
+  position: absolute; top: 6px; left: 50%;
+  transform: translateX(-50%);
+  width: 10px; height: 10px;
+  border-radius: 50%; border: 2px solid var(--surface);
+  background: var(--border);
+}
+.lt-dot.done { background: var(--accent); }
+.lt-dot.active { background: var(--accent2); }
+.lt-body { padding-top: 2px; }
+.lt-body h3 {
+  font-family: var(--display); font-size: 20px;
+  letter-spacing: 0.04em; color: var(--t1); margin-bottom: 8px;
+}
+.lt-body p { font-size: 14px; color: var(--t2); line-height: 1.65; }
+.lt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.lt-chip {
+  font-family: var(--mono); font-size: 10px;
+  padding: 3px 8px; border-radius: 3px;
+  background: rgba(59,139,255,0.08); color: var(--accent2);
+  border: 1px solid rgba(59,139,255,0.2);
+}
+
+/* CALLOUT */
+.callout {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 6px;
+  padding: 20px 24px;
+  margin: 32px 0;
+  font-size: 14px; color: var(--t2); line-height: 1.65;
+}
+.callout strong { color: var(--t1); }
+
+/* OTHER WORK */
+#work { background: var(--bg); }
+.work-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--border); border-radius: 8px; overflow: hidden; }
+.work-card {
+  background: var(--surface);
+  padding: 22px 18px;
+  text-decoration: none;
+  transition: background 0.2s;
+  display: flex; flex-direction: column;
+}
+.work-card:hover { background: var(--surface2); }
+.work-co {
+  font-family: var(--display); font-size: 18px;
+  letter-spacing: 0.04em; color: var(--t1);
+  margin-bottom: 5px; line-height: 1;
+}
+.work-type {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 10px;
+}
+.work-desc { font-size: 12px; color: var(--t3); line-height: 1.55; flex: 1; }
+.work-arrow {
+  font-family: var(--mono); font-size: 11px;
+  color: var(--t3); margin-top: 14px;
+  transition: color 0.2s;
+}
+.work-card:hover .work-arrow { color: var(--accent); }
+
+/* FOOTER */
+footer {
+  padding: 48px 40px;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-left {
+  font-family: var(--mono); font-size: 11px; color: var(--t3);
+}
+.footer-left strong { color: var(--t2); }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a {
+  font-family: var(--mono); font-size: 11px;
+  letter-spacing: 0.04em; color: var(--t3); text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--accent); }
+
+/* SCROLL REVEAL */
+.rv { opacity: 0; transform: translateY(18px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.rv.in { opacity: 1; transform: translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 960px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  #hero { padding: 80px 20px 0; }
+  .hero-top { grid-template-columns: 1fr; gap: 36px; }
+  .hero-strip { grid-template-columns: repeat(2, 1fr); }
+  section { padding: 70px 20px; }
+  h2 { font-size: 34px; }
+  .msg-panel.active { grid-template-columns: 1fr; }
+  .gtm-grid { grid-template-columns: 1fr; }
+  .persona-grid { grid-template-columns: 1fr; }
+  .enab-grid { grid-template-columns: 1fr; }
+  .work-grid { grid-template-columns: repeat(2, 1fr); }
+  footer { flex-direction: column; gap: 20px; text-align: center; }
+  .lt-item { grid-template-columns: 80px 1px 1fr; }
+  .journey-wrap { grid-template-columns: 1fr; }
+  .journey-col { border-right: none; border-bottom: 1px solid var(--border); }
+  .journey-col:last-child { border-bottom: none; }
+}
+@media (max-width: 600px) {
+  h1 { font-size: 42px; }
+  .hero-strip { grid-template-columns: 1fr 1fr; }
+  .work-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">bhanu<span>excalibur</span>.github.io</div>
+  <div class="nav-links">
+    <a href="#messaging">Messaging</a>
+    <a href="#gtm">GTM</a>
+    <a href="#personas">Buyers</a>
+    <a href="#competitive">Competitive</a>
+    <a href="#enablement">Enablement</a>
+    <a href="#work">Other Work</a>
+  </div>
+  <a class="nav-cta" href="https://drive.google.com/file/d/1LO6qWFa75eTlx8kazqRNsMqxO0Fr_A_r/view" target="_blank" rel="noopener">Resume</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-top">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Product Marketing · AI Infrastructure</div>
+      <h1>THE STACK<br>BENEATH<br><span class="hl">EVERY</span><br>MODEL</h1>
+      <p class="hero-sub">Nscale is building sovereign AI infrastructure at a scale most hyperscalers only plan for. The GTM challenge: making that infrastructure story land with the people actually deploying models, each of whom has different fears, different proof requirements, and a different definition of "good enough."</p>
+      <div class="hero-tags">
+        <span class="tag">Positioning</span>
+        <span class="tag">Messaging Audit</span>
+        <span class="tag">Competitive Intel</span>
+        <span class="tag">Sales Enablement</span>
+        <span class="tag">Launch GTM</span>
+      </div>
+    </div>
+
+    <!-- HERO ARTIFACT: Buyer Journey x Product Map -->
+    <div class="hero-artifact">
+      <div class="artifact-header">
+        <div class="artifact-dots"><span></span><span></span><span></span></div>
+        <div class="artifact-title">Nscale · Buyer Journey × Product Map</div>
+      </div>
+
+      <div class="journey-wrap">
+        <div class="journey-col active" onclick="selectStage(0)" data-detail="At this stage the buyer needs to validate that Nscale's models and API surface are worth building on. Serverless Inference with $5 free credit lowers the barrier. The PMM job: ensure model availability and documentation quality are visible before pricing comes up.">
+          <div class="jcol-stage">
+            <div class="jcol-stage-num">1</div>
+            <div class="jcol-stage-line"></div>
+          </div>
+          <div class="jcol-label">Explore &amp;<br>Prototype</div>
+          <div class="jcol-products">
+            <div class="jcol-product"><div class="prod-dot"></div>Serverless Inference</div>
+            <div class="jcol-product"><div class="prod-dot"></div>Prompt Workbench</div>
+            <div class="jcol-product"><div class="prod-dot"></div>$5 Free Credit</div>
+          </div>
+          <div class="jcol-buyer">
+            <strong>Primary buyer</strong>
+            ML Engineer / Founding team
+          </div>
+        </div>
+
+        <div class="journey-col" onclick="selectStage(1)" data-detail="This is where scale starts to matter. The buyer is running real training jobs and evaluating whether Nscale's private cloud can handle their workload without hand-holding. Positioning shifts from 'easy to start' to 'built for serious AI work.' Sovereignty often enters the conversation here for the first time.">
+          <div class="jcol-stage">
+            <div class="jcol-stage-num">2</div>
+            <div class="jcol-stage-line"></div>
+          </div>
+          <div class="jcol-label">Train &amp;<br>Fine-tune</div>
+          <div class="jcol-products">
+            <div class="jcol-product"><div class="prod-dot"></div>Private Cloud</div>
+            <div class="jcol-product"><div class="prod-dot"></div>Serverless Fine-tuning</div>
+            <div class="jcol-product"><div class="prod-dot"></div>Slurm / NKS</div>
+          </div>
+          <div class="jcol-buyer">
+            <strong>Primary buyer</strong>
+            CTO / ML Platform Lead
+          </div>
+        </div>
+
+        <div class="journey-col" onclick="selectStage(2)" data-detail="Production workloads bring compliance, procurement, and legal into the room. The buyer needs dedicated capacity, predictable throughput, and documentation that satisfies their GDPR or sector-specific audit trail. This is where Nscale's sovereign infrastructure story becomes a hard commercial requirement, not a differentiator.">
+          <div class="jcol-stage">
+            <div class="jcol-stage-num">3</div>
+            <div class="jcol-stage-line"></div>
+          </div>
+          <div class="jcol-label">Deploy &amp;<br>Govern</div>
+          <div class="jcol-products">
+            <div class="jcol-product"><div class="prod-dot"></div>Dedicated Inference</div>
+            <div class="jcol-product"><div class="prod-dot"></div>Sovereign Pod</div>
+            <div class="jcol-product"><div class="prod-dot"></div>Edge / On-prem</div>
+          </div>
+          <div class="jcol-buyer">
+            <strong>Primary buyer</strong>
+            Procurement / GC / CISO
+          </div>
+        </div>
+      </div>
+
+      <div class="journey-detail" id="journey-detail">
+        <div class="jd-label">Stage insight</div>
+        <div class="jd-text" id="jd-text">At this stage the buyer needs to validate that Nscale's models and API surface are worth building on. Serverless Inference with $5 free credit lowers the barrier. The PMM job: ensure model availability and documentation quality are visible before pricing comes up.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-strip">
+    <div class="strip-item">
+      <div class="strip-num">$3.7B+</div>
+      <div class="strip-label">Total funding raised</div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-num">200K</div>
+      <div class="strip-label">NVIDIA GB300 GPUs contracted</div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-num">1.3GW+</div>
+      <div class="strip-label">Data centre pipeline</div>
+    </div>
+    <div class="strip-item">
+      <div class="strip-num">100%</div>
+      <div class="strip-label">Renewable energy powered</div>
+    </div>
+  </div>
+</section>
+
+<!-- MESSAGING AUDIT -->
+<section id="messaging">
+<div class="wrap">
+  <div class="sec-eyebrow"><span class="sec-eyebrow-line"></span>Messaging audit</div>
+  <h2 class="rv">WHERE THE MESSAGE<br>NEEDS WORK</h2>
+  <p class="sec-sub rv">Nscale's positioning is technically accurate but often lands as infrastructure-first rather than buyer-first. Three places where the current framing leaves value on the table, and what a rewrite achieves.</p>
+
+  <div class="msg-tabs">
+    <button class="msg-tab active" onclick="switchTab(0)">Homepage hero</button>
+    <button class="msg-tab" onclick="switchTab(1)">Serverless Inference</button>
+    <button class="msg-tab" onclick="switchTab(2)">Sovereignty pitch</button>
+  </div>
+
+  <div class="msg-panel active" id="tab-0">
+    <div class="msg-card">
+      <div class="msg-card-label label-before"><div class="label-dot" style="background:var(--t3)"></div>Current</div>
+      <div class="msg-headline">The engine of superintelligence</div>
+      <p class="msg-body">"Nscale allows you to scale your workloads securely, sustainably and cost-effectively without sacrificing control."</p>
+      <div class="msg-why"><strong>The gap:</strong> "Engine of superintelligence" is aspirational but unanchored. The subline reads as a checklist of properties rather than a promise that solves a real problem. An ML engineer evaluating infrastructure has likely heard every variation of "secure, scalable, cost-effective" before. The copy doesn't give them a reason to stop scrolling.</div>
+    </div>
+    <div class="msg-card">
+      <div class="msg-card-label label-after"><div class="label-dot" style="background:var(--accent)"></div>Proposed</div>
+      <div class="msg-headline">Sovereign compute for teams that can't afford to lose their data</div>
+      <p class="msg-body">"Your models train on Nscale infrastructure, governed by UK and EU law, powered by renewable energy. From a single H100 to a 100,000-GPU cluster, without touching US cloud."</p>
+      <div class="msg-why"><strong>Why it works:</strong> Leads with the actual fear: jurisdictional risk. Names the governing law. Gives a concrete capacity range. "Without touching US cloud" speaks the language buyers use internally when making the case to legal and compliance teams.</div>
+    </div>
+  </div>
+
+  <div class="msg-panel" id="tab-1">
+    <div class="msg-card">
+      <div class="msg-card-label label-before"><div class="label-dot" style="background:var(--t3)"></div>Current</div>
+      <div class="msg-headline">Serverless Inference Platform</div>
+      <p class="msg-body">"Instantly access popular Generative AI models without the need to manage infrastructure. Only pay for what you use and scale indefinitely."</p>
+      <div class="msg-why"><strong>The gap:</strong> Most serverless inference providers say exactly this. "Pay for what you use" is table stakes. The copy doesn't surface what makes Nscale worth choosing: the model selection, the EEA data residency, the GDPR-compliant infrastructure. The differentiation is there. It's just not in the opening line.</div>
+    </div>
+    <div class="msg-card">
+      <div class="msg-card-label label-after"><div class="label-dot" style="background:var(--accent)"></div>Proposed</div>
+      <div class="msg-headline">Run Llama on GPUs that never leave Europe</div>
+      <p class="msg-body">"Token-based inference on GDPR-compliant infrastructure. Llama, Qwen, DeepSeek, and more, served from data centres governed by UK and EU law. Start in two minutes with $5 of free credit."</p>
+      <div class="msg-why"><strong>Why it works:</strong> The geography is the product here. Naming the models tells developers exactly what's available without a click. GDPR compliance as a headline is unusual in this space, which helps it stick. The $5 credit removes the "what's the catch" question early.</div>
+    </div>
+  </div>
+
+  <div class="msg-panel" id="tab-2">
+    <div class="msg-card">
+      <div class="msg-card-label label-before"><div class="label-dot" style="background:var(--t3)"></div>Current</div>
+      <div class="msg-headline">Sovereignty isn't a feature; it's a foundational principle</div>
+      <p class="msg-body">"Unlike cloud platforms subject to US extraterritorial laws, Nscale is always focused on ensuring your data and model remain your own."</p>
+      <div class="msg-why"><strong>The gap:</strong> "Sovereignty isn't a feature" is a strong internal value statement, but it doesn't tell a procurement team what that means in practice. The reference to "US extraterritorial laws" assumes the buyer already understands the specific risk, which compliance and procurement teams may not, even when they care about the outcome.</div>
+    </div>
+    <div class="msg-card">
+      <div class="msg-card-label label-after"><div class="label-dot" style="background:var(--accent)"></div>Proposed</div>
+      <div class="msg-headline">Your models stay out of US jurisdiction. Full stop.</div>
+      <p class="msg-body">"One objection enterprise buyers often raise is whether hosting data in a European region is enough to address cross-border legal exposure. Nscale's answer is structural: governed by UK and EU law, operated by local personnel, and architected to minimise foreign surveillance risk. Your training data, your weights, your inference logs: none of it leaves your jurisdiction."</p>
+      <div class="msg-why"><strong>Why it works:</strong> Raises the objection before the buyer does, then answers it with structural proof rather than a policy statement. Speaks to the GC, the CISO, and the CFO, not just the CTO. The directness is intentional: enterprise buyers respond better to specificity than to reassurance.</div>
+    </div>
+  </div>
+
+  <div class="callout rv">
+    <strong>The common thread:</strong> Nscale's differentiation is real and significant. The gap is translation: turning infrastructure facts (GDPR-compliant EEA data centres, UK/EU legal governance, renewable energy, vertical integration) into statements that resonate with the specific fear or desire each buyer carries into evaluation. The messaging work isn't about inventing a new story. It's about telling the existing one at the right altitude for each audience.
+  </div>
+</div>
+</section>
+
+<!-- GTM -->
+<section id="gtm">
+<div class="wrap">
+  <div class="sec-eyebrow"><span class="sec-eyebrow-line"></span>GTM priorities</div>
+  <h2 class="rv">THREE BETS FOR<br>NSCALE'S NEXT PHASE</h2>
+  <p class="sec-sub rv">Nscale is executing a textbook hyperscaler expansion: infrastructure to platform to ecosystem. Each move creates a new GTM surface, and each surface requires distinct positioning work.</p>
+
+  <div class="gtm-grid">
+    <div class="gtm-card rv">
+      <div class="gtm-card-num">01 / PLATFORM NARRATIVE</div>
+      <h3>The full-stack story needs a spine</h3>
+      <p>Nscale now has private cloud, serverless inference, fine-tuning, an AI Studio partnership, and a growing edge and sovereign pod offering. These are often presented separately. A buyer who starts with serverless inference and grows into private cloud training needs a clear progression narrative, not five disconnected product pages. The work: a unified platform story that maps how the pieces connect across the AI development lifecycle, from prototype to production.</p>
+      <div class="gtm-pill-row">
+        <span class="gtm-pill">Platform narrative</span>
+        <span class="gtm-pill">Lifecycle messaging</span>
+        <span class="gtm-pill">ICP mapping</span>
+      </div>
+    </div>
+
+    <div class="gtm-card rv">
+      <div class="gtm-card-num">02 / DEVELOPER MOTION</div>
+      <h3>Win the developer before the enterprise</h3>
+      <p>The $5 free credit entry point for serverless inference is smart, but the journey from "first API call" to "committed enterprise customer" is underbuilt. The Fine-tuning product documentation points to what this could look like: simple, opinionated, no unnecessary friction. That philosophy needs to extend to launch communications, developer content, and community touchpoints. Nscale's sovereign story alone won't resonate at the developer stage. Speed, simplicity, and model availability are what open that door.</p>
+      <div class="gtm-pill-row">
+        <span class="gtm-pill">Developer content</span>
+        <span class="gtm-pill">Community GTM</span>
+        <span class="gtm-pill">Onboarding funnel</span>
+      </div>
+    </div>
+
+    <div class="gtm-card rv">
+      <div class="gtm-card-num">03 / REGULATED VERTICALS</div>
+      <h3>Sector-specific messaging for BFSI and public sector</h3>
+      <p>The sovereign cloud pitch tends to resonate most with buyers who already understand what's at stake: financial services firms with cross-border data obligations, government agencies deploying AI on sensitive workloads, healthcare organisations navigating GDPR and NHS digital frameworks. These buyers don't need to be convinced that sovereignty matters. They need Nscale to speak their language: specific regulation names, reference architectures, compliance documentation, sector-level proof points.</p>
+      <div class="gtm-pill-row">
+        <span class="gtm-pill">BFSI messaging</span>
+        <span class="gtm-pill">Public sector</span>
+        <span class="gtm-pill">Healthcare AI</span>
+      </div>
+    </div>
+
+    <div class="gtm-card rv">
+      <div class="gtm-card-num">04 / PRODUCT LAUNCHES</div>
+      <h3>Treating launches as positioning moments</h3>
+      <p>I'd approach launches as positioning moments rather than feature announcements. Nscale launched Serverless Fine-tuning in August 2025 and an AI Studio partnership in June 2025: both strategically significant, both with more category-defining potential than they generated at the time. A launch PMM owns the narrative before, during, and after the press release, not just the copy inside it. One positioning opportunity I would have explored with the Fine-tuning launch, for instance, is anchoring it around "serverless ML ops for regulated industries" as a category frame rather than a capability announcement.</p>
+      <div class="gtm-pill-row">
+        <span class="gtm-pill">Launch sequencing</span>
+        <span class="gtm-pill">Analyst briefings</span>
+        <span class="gtm-pill">Category framing</span>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- BUYER PERSONAS -->
+<section id="personas">
+<div class="wrap">
+  <div class="sec-eyebrow"><span class="sec-eyebrow-line"></span>Buyer personas</div>
+  <h2 class="rv">WHO ACTUALLY BUYS<br>NSCALE</h2>
+  <p class="sec-sub rv">Three distinct buyers often show up in the same deal, at different stages, with different concerns. Each one needs different content to move forward.</p>
+
+  <div class="persona-grid rv">
+    <div class="persona-card">
+      <div class="persona-role">Enterprise CTO</div>
+      <span class="persona-tag">Strategic / Technical authority</span>
+
+      <div class="persona-field">
+        <span class="persona-field-label">Core pain</span>
+        <p>Caught between wanting to move fast on AI and a board that's asking hard questions about data sovereignty, vendor lock-in, and what happens if the hyperscaler they chose turns out to be subject to a foreign government's reach. They're not anti-cloud. They're anti-losing-control.</p>
+      </div>
+
+      <div class="persona-field">
+        <span class="persona-field-label">Buying trigger</span>
+        <p>A regulatory audit surfaces a gap in their current cloud setup, or a competitor's AI deployment goes live and the board suddenly wants a timeline. Either way, they're looking for a credible alternative, not just a vendor.</p>
+      </div>
+
+      <div class="persona-field">
+        <span class="persona-field-label">Proof required</span>
+        <ul class="persona-proof-list">
+          <li>Reference customers or named partnerships at a comparable scale (Microsoft, OpenAI, NVIDIA are useful here)</li>
+          <li>A clear answer on what "sovereign" means legally, not just technically</li>
+          <li>Roadmap credibility: what's coming in the next two quarters and who's building it</li>
+        </ul>
+      </div>
+
+      <div class="persona-field">
+        <span class="persona-field-label">Content needed</span>
+        <ul class="persona-proof-list">
+          <li>Executive one-pager: sovereign AI infrastructure in plain language</li>
+          <li>ROI / TCO calculator comparing Nscale vs. current cloud spend</li>
+          <li>Named customer case study or reference at a comparable enterprise scale</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <div class="persona-role">ML Platform Engineer</div>
+      <span class="persona-tag">Technical evaluator / Day-to-day user</span>
+
+      <div class="persona-field">
+        <span class="persona-field-label">Core pain</span>
+        <p>The GPU queue is always longer than it should be, the orchestration tooling takes half a sprint to configure, and every time they want to try a new model they're waiting on procurement. They want infrastructure that gets out of their way.</p>
+      </div>
+
+      <div class="persona-field">
+        <span class="persona-field-label">Buying trigger</span>
+        <p>A training job takes three days instead of four hours because the current provider queued it. Or they're told to evaluate Nscale ahead of a procurement renewal. Either way, the first thing they do is open the docs and try the API.</p>
+      </div>
+
+      <div class="persona-field">
+        <span class="persona-field-label">Proof required</span>
+        <ul class="persona-proof-list">
+          <li>Documentation quality and completeness, especially around Slurm and NKS configuration</li>
+          <li>Model availability (Llama, Qwen, DeepSeek), API compatibility, and time-to-first-token benchmarks</li>
+          <li>Honest answers on GPU availability and queue times, not marketing copy</li>
+        </ul>
+      </div>
+
+      <div class="persona-field">
+        <span class="persona-field-label">Content needed</span>
+        <ul class="persona-proof-list">
+          <li>Quickstart guide and API reference with real code examples</li>
+          <li>Performance benchmarks: latency, throughput, queue times vs. alternatives</li>
+          <li>Model availability page with update cadence clearly communicated</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="persona-card">
+      <div class="persona-role">Procurement &amp; Legal</div>
+      <span class="persona-tag">Gatekeeper / Risk assessor</span>
+
+      <div class="persona-field">
+        <span class="persona-field-label">Core pain</span>
+        <p>They've approved cloud contracts before that came back to bite the organisation when regulations changed or an incident required disclosure. Their job is to catch what the technical teams don't think to ask about. They're not slowing things down. They're doing their job.</p>
+      </div>
+
+      <div class="persona-field">
+        <span class="persona-field-label">Buying trigger</span>
+        <p>The CTO or legal team flags that a new AI workload involves sensitive data. Procurement gets pulled in to verify the vendor meets compliance requirements before any contract is signed. Often working from a checklist that wasn't built with AI infrastructure in mind.</p>
+      </div>
+
+      <div class="persona-field">
+        <span class="persona-field-label">Proof required</span>
+        <ul class="persona-proof-list">
+          <li>GDPR compliance documentation and data processing agreements with clear geographic scope</li>
+          <li>Clarity on which legal jurisdiction governs the contract and where data is physically stored</li>
+          <li>ISO certifications, security audits, or equivalent third-party validation that procurement can cite internally</li>
+        </ul>
+      </div>
+
+      <div class="persona-field">
+        <span class="persona-field-label">Content needed</span>
+        <ul class="persona-proof-list">
+          <li>Security whitepaper and infrastructure compliance overview</li>
+          <li>GDPR documentation with clear data residency and processing scope</li>
+          <li>Data Processing Agreement (DPA) template ready to share pre-contract</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout rv">
+    <strong>Why this matters for PMM:</strong> These three buyers often evaluate Nscale simultaneously but separately. Content that converts an ML Engineer may not reassure a GC, and a CTO pitch deck won't pass a procurement checklist. The enablement challenge is building assets that each buyer type can actually use, without creating three entirely separate content tracks. The platform narrative section above is one attempt at a connective layer.
+  </div>
+</div>
+</section>
+
+<!-- COMPETITIVE -->
+<section id="competitive">
+<div class="wrap">
+  <div class="sec-eyebrow"><span class="sec-eyebrow-line"></span>Competitive landscape</div>
+  <h2 class="rv">WHERE NSCALE WINS<br>AND WHERE IT NEEDS PROOF</h2>
+  <p class="sec-sub rv">A plain-language read of the competitive field, based on publicly available positioning and product information. The third column is how I'd arm sales to respond to each objection in the room.</p>
+
+  <div class="comp-table-wrap rv">
+    <table>
+      <thead>
+        <tr>
+          <th>Provider</th>
+          <th>Sovereignty / EEA residency</th>
+          <th>Serverless inference</th>
+          <th>Buyer objection</th>
+          <th>PMM response</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="comp-ns">
+          <td class="comp-name">Nscale</td>
+          <td><span class="check">✓</span><span class="comp-note">UK/EU law governs the platform and its operations</span></td>
+          <td><span class="check">✓</span><span class="comp-note">Llama, Qwen, DeepSeek via OpenAI-compatible API</span></td>
+          <td style="color:var(--t2)">"Are you established enough for a production contract?"</td>
+          <td class="pmm-response"><strong>Lead with proof, not reassurance</strong>$3.7B+ raised, Microsoft and OpenAI as anchor customers, 200K GB300 GPUs contracted. The $1.1B Series B was the largest in European history. These are enterprise-grade credibility signals, not startup metrics.</td>
+        </tr>
+        <tr>
+          <td class="comp-name">AWS / Azure / GCP</td>
+          <td><span class="cross">✗</span><span class="comp-note">Enterprise buyers often ask whether European region hosting fully addresses cross-border legal exposure. Nscale's opportunity is to make that answer clearer and more concrete than the hyperscalers do.</span></td>
+          <td><span class="check">✓</span><span class="comp-note">Bedrock, Azure OpenAI, Vertex AI — mature offerings</span></td>
+          <td style="color:var(--t2)">"We already have enterprise agreements and credits here."</td>
+          <td class="pmm-response"><strong>Position as complementary, not a replacement</strong>Most regulated enterprises won't rip and replace overnight. The opening is: "Run your sensitive AI workloads on Nscale, keep everything else where it is." Reduce the switching cost perception on day one.</td>
+        </tr>
+        <tr>
+          <td class="comp-name">CoreWeave</td>
+          <td><span class="cross">✗</span><span class="comp-note">US-headquartered, limited EEA presence in current public product portfolio</span></td>
+          <td><span class="partial">~</span><span class="comp-note">Growing inference capability, primarily known for training clusters</span></td>
+          <td style="color:var(--t2)">"CoreWeave has been doing this longer."</td>
+          <td class="pmm-response"><strong>Infrastructure ownership is the differentiator</strong>Nscale owns its power sources and data centre facilities. This is a meaningful structural difference when it comes to cost predictability and regulatory control, worth making concrete rather than assuming buyers will infer it.</td>
+        </tr>
+        <tr>
+          <td class="comp-name">Together AI / Fireworks</td>
+          <td><span class="cross">✗</span><span class="comp-note">US-based, no sovereign or EEA-specific offering in current product line</span></td>
+          <td><span class="check">✓</span><span class="comp-note">Strong model breadth, well-regarded developer experience</span></td>
+          <td style="color:var(--t2)">"They have more models and a better developer experience right now."</td>
+          <td class="pmm-response"><strong>True for some workloads, and that's fine</strong>If a team is building a US-only consumer app with no data sensitivity, Together or Fireworks may genuinely suit them better. For regulated data, European users, or enterprise compliance requirements, the calculus changes. Qualify before you compete.</td>
+        </tr>
+        <tr>
+          <td class="comp-name">OVHcloud / Hetzner</td>
+          <td><span class="check">✓</span><span class="comp-note">European-domiciled, GDPR-compliant infrastructure</span></td>
+          <td><span class="cross">✗</span><span class="comp-note">Primarily general IaaS, limited AI-native service layer</span></td>
+          <td style="color:var(--t2)">"OVH is cheaper for raw compute."</td>
+          <td class="pmm-response"><strong>Raw compute vs AI-native infrastructure</strong>OVH and Hetzner are strong on price for general workloads. The Nscale conversation is about what sits above the compute: Slurm scheduling, NKS orchestration, fine-tuning pipeline, and a software layer purpose-built for AI. Compare total cost, not per-GPU cost.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout rv">
+    <strong>Where to focus the battlecard:</strong> The most common misread in competitive positioning for Nscale is framing sovereignty as a feature. It works better as a qualifier: not "Nscale has sovereignty and they don't," but "which workloads require sovereign infrastructure, and which don't?" That framing lets sales disqualify irrelevant objections and concentrate energy on deals where the differentiation is decisive.
+  </div>
+</div>
+</section>
+
+<!-- ENABLEMENT -->
+<section id="enablement">
+<div class="wrap">
+  <div class="sec-eyebrow"><span class="sec-eyebrow-line"></span>Sales enablement</div>
+  <h2 class="rv">WHAT SALES NEEDS<br>IN THE FIRST 90 DAYS</h2>
+  <p class="sec-sub rv">Three enablement workstreams that move pipeline fastest, based on the buyer personas above and the competitive dynamics in the market.</p>
+
+  <div class="enab-grid rv">
+    <div class="enab-card">
+      <div class="enab-icon">📋</div>
+      <h3>Sovereignty Battlecard</h3>
+      <p>The most common friction in regulated enterprise deals often isn't price or capability. It's credibility and compliance clarity. A single-page battlecard covering the cross-border legal concern, GDPR compliance proof points, and a head-to-head on positioning vs. the hyperscalers, written so an AE can deliver it without a lawyer in the room.</p>
+      <ul class="enab-items">
+        <li>Plain-English explainer on what "governed by UK/EU law" means operationally for a buyer's data</li>
+        <li>Competitive response matrix: AWS, Azure, CoreWeave, OVH (based on public positioning)</li>
+        <li>Credibility anchors: Microsoft contract, Stargate Norway/UK, OpenAI partnership, NVIDIA investment</li>
+        <li>One-sentence sovereignty summary per vertical: BFSI, healthcare, public sector</li>
+      </ul>
+    </div>
+
+    <div class="enab-card">
+      <div class="enab-icon">🗺️</div>
+      <h3>Product Narrative One-Pager</h3>
+      <p>Nscale now has six distinct product surfaces. An AE walking into an enterprise meeting can't present all of them without losing the room. A buyer-journey one-pager maps which product fits which maturity stage, and which buyer type typically leads each conversation, so sales knows where to start and when to escalate.</p>
+      <ul class="enab-items">
+        <li>Prototype stage: Serverless Inference, Prompt Workbench, free credit entry</li>
+        <li>Training stage: Private Cloud, Slurm/NKS orchestration, bare-metal GPU</li>
+        <li>Production stage: Dedicated inference endpoints, fine-tuning pipeline</li>
+        <li>Compliance stage: Sovereign pod, on-prem edge deployment, data processing agreements</li>
+      </ul>
+    </div>
+
+    <div class="enab-card">
+      <div class="enab-icon">💬</div>
+      <h3>Objection Handling Playbook</h3>
+      <p>Four objections come up repeatedly in enterprise deals at Nscale's stage. Each needs a response that is confident without being dismissive, and grounded in something the buyer can verify independently rather than just taking the sales team's word for.</p>
+      <ul class="enab-items">
+        <li>"You're too new": $3.7B+ raised, Microsoft and OpenAI as anchor customers, 200K GPUs contracted</li>
+        <li>"We're on AWS": position as complementary for regulated workloads, not a full replacement</li>
+        <li>"CoreWeave has been around longer": infrastructure ownership model as a structural differentiator</li>
+        <li>"Azure in an EU region": buyers often ask whether regional hosting is sufficient; make the legal answer concrete</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- LAUNCH -->
+<section id="launch">
+<div class="wrap">
+  <div class="sec-eyebrow"><span class="sec-eyebrow-line"></span>Launch thinking</div>
+  <h2 class="rv">HOW I'D APPROACH<br>THE NEXT PRODUCT LAUNCH</h2>
+  <p class="sec-sub rv">Nscale is launching new capabilities faster than the market is absorbing them. I'd approach launches as positioning moments rather than feature announcements, with the goal of generating category conversation, not just press coverage.</p>
+
+  <div class="launch-timeline rv">
+    <div class="lt-item">
+      <div class="lt-phase">T minus 6 weeks</div>
+      <div class="lt-line"><div class="lt-dot done"></div></div>
+      <div class="lt-body">
+        <h3>Anchor the narrative before the announcement</h3>
+        <p>Brief two or three analysts who cover European cloud and AI infrastructure. Share the problem the launch solves, not the feature. The goal is to have independent voices ready to contextualise the announcement on day one. At Nscale's growth stage, analyst credibility tends to accelerate enterprise conversations faster than paid media.</p>
+        <div class="lt-chips"><span class="lt-chip">Analyst relations</span><span class="lt-chip">Narrative lock</span></div>
+      </div>
+    </div>
+
+    <div class="lt-item">
+      <div class="lt-phase">T minus 3 weeks</div>
+      <div class="lt-line"><div class="lt-dot done"></div></div>
+      <div class="lt-body">
+        <h3>Arm the field and internal stakeholders</h3>
+        <p>Sales needs the objection-handling update, not just the press release. Product needs to know what we're promising so they can flag anything that needs a caveat before it's public. Content needs the messaging architecture before they write a single word. A two-hour internal readiness session with written materials that can be referenced later is worth more than a Slack announcement the week of launch.</p>
+        <div class="lt-chips"><span class="lt-chip">Sales readiness</span><span class="lt-chip">Internal comms</span><span class="lt-chip">Asset checklist</span></div>
+      </div>
+    </div>
+
+    <div class="lt-item">
+      <div class="lt-phase">Launch day</div>
+      <div class="lt-line"><div class="lt-dot active"></div></div>
+      <div class="lt-body">
+        <h3>Three surfaces, one story</h3>
+        <p>A blog post is not a launch. A coordinated press release, a developer-facing technical post, a customer-facing capability summary, and a social moment that says something worth repeating: those are a launch. For Nscale specifically, every announcement is also a proof point in the sovereign AI category narrative. The goal isn't just coverage for this capability. Each well-executed launch is, in my view, another data point that could help Nscale establish itself as the infrastructure layer Europe's AI ecosystem is built on.</p>
+        <div class="lt-chips"><span class="lt-chip">Press release</span><span class="lt-chip">Technical blog</span><span class="lt-chip">Social moment</span></div>
+      </div>
+    </div>
+
+    <div class="lt-item">
+      <div class="lt-phase">T plus 2 weeks</div>
+      <div class="lt-line"><div class="lt-dot"></div></div>
+      <div class="lt-body">
+        <h3>Close the loop on what actually landed</h3>
+        <p>Measure what matters: inbound volume from the announcement, SDR pipeline generated, developer sign-ups, media coverage quality (depth, not just count), and whether the competitive battlecard needed updating based on how competitors responded. Report back to product and leadership within two weeks. Not to celebrate, but to tune the next one.</p>
+        <div class="lt-chips"><span class="lt-chip">Launch retrospective</span><span class="lt-chip">Pipeline attribution</span><span class="lt-chip">Competitive monitoring</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- OTHER WORK -->
+<section id="work">
+<div class="wrap">
+  <div class="sec-eyebrow"><span class="sec-eyebrow-line"></span>Other relevant work</div>
+  <h2 class="rv">SELECTED PROJECTS</h2>
+  <p class="sec-sub rv">Work across AI platforms, developer tools, B2B infrastructure, and regulated industry GTM.</p>
+
+  <div class="work-grid rv">
+    <a class="work-card" href="https://bhanuexcalibur.github.io/Continuous/" target="_blank" rel="noopener">
+      <div class="work-co">Continuous</div>
+      <div class="work-type">Developer Tools · PMM</div>
+      <div class="work-desc">GTM strategy and positioning for an AI-native developer platform. Messaging for a technical buyer who evaluates on depth, not feature lists.</div>
+      <div class="work-arrow">View work →</div>
+    </a>
+
+    <a class="work-card" href="https://bhanuexcalibur.github.io/Canonical/" target="_blank" rel="noopener">
+      <div class="work-co">Canonical</div>
+      <div class="work-type">Open Source · Enterprise</div>
+      <div class="work-desc">Positioning and messaging for an open-source infrastructure company selling into regulated enterprise. Familiar GTM dynamics to the Nscale motion.</div>
+      <div class="work-arrow">View work →</div>
+    </a>
+
+    <a class="work-card" href="https://bhanuexcalibur.github.io/RevolutBusiness/" target="_blank" rel="noopener">
+      <div class="work-co">Revolut Business</div>
+      <div class="work-type">Fintech · B2B GTM</div>
+      <div class="work-desc">Competitive positioning and battlecard work for a fintech platform entering new B2B segments, with strong regulatory and compliance framing.</div>
+      <div class="work-arrow">View work →</div>
+    </a>
+
+    <a class="work-card" href="https://bhanuexcalibur.github.io/Lifesight/" target="_blank" rel="noopener">
+      <div class="work-co">Lifesight</div>
+      <div class="work-type">AI Analytics · PMM</div>
+      <div class="work-desc">Messaging and launch strategy for an AI analytics platform. The challenge: positioning AI infrastructure value to non-technical buyers in the room.</div>
+      <div class="work-arrow">View work →</div>
+    </a>
+
+    <a class="work-card" href="https://bhanuexcalibur.github.io/Deltek/" target="_blank" rel="noopener">
+      <div class="work-co">Deltek</div>
+      <div class="work-type">Enterprise SaaS · Vertical PMM</div>
+      <div class="work-desc">Vertical-specific messaging for a complex enterprise platform. Translating technical capability into buyer-language for regulated industry procurement teams.</div>
+      <div class="work-arrow">View work →</div>
+    </a>
+  </div>
+</div>
+</section>
+
+<!-- DISCLAIMER -->
+<div style="max-width:1100px;margin:0 auto;padding:0 40px 48px;border-top:1px solid var(--border);padding-top:32px;">
+  <p style="font-family:var(--mono);font-size:10px;letter-spacing:0.04em;color:var(--t3);line-height:1.7;">This analysis is based on publicly available information and is intended to demonstrate my product marketing approach, not represent internal company knowledge.</p>
+</div>
+
+<footer>
+  <div class="footer-left">
+    <strong>Bhanu Kumar</strong> &nbsp;/&nbsp; Product Marketing &nbsp;/&nbsp; bhanuexcalibur.github.io<br>
+    bhanukumar0902@gmail.com
+  </div>
+  <div class="footer-links">
+    <a href="https://linkedin.com/in/bhanuexcalibur" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://bhanuexcalibur.github.io" target="_blank" rel="noopener">Portfolio</a>
+    <a href="https://drive.google.com/file/d/1LO6qWFa75eTlx8kazqRNsMqxO0Fr_A_r/view" target="_blank" rel="noopener">Resume</a>
+  </div>
+</footer>
+
+<script>
+/* Tab switching */
+function switchTab(i) {
+  document.querySelectorAll('.msg-tab').forEach((t,j) => t.classList.toggle('active', i===j));
+  document.querySelectorAll('.msg-panel').forEach((p,j) => p.classList.toggle('active', i===j));
+}
+
+/* Journey stage selector */
+const stages = document.querySelectorAll('.journey-col');
+const jdText = document.getElementById('jd-text');
+
+function selectStage(i) {
+  stages.forEach((s,j) => s.classList.toggle('active', i===j));
+  jdText.textContent = stages[i].dataset.detail;
+}
+
+// Auto-cycle through stages on load
+let autoIdx = 0;
+let autoCycled = false;
+setTimeout(() => {
+  const cycle = setInterval(() => {
+    autoIdx = (autoIdx + 1) % 3;
+    selectStage(autoIdx);
+    if (autoIdx === 2 && !autoCycled) {
+      autoCycled = true;
+      setTimeout(() => { clearInterval(cycle); selectStage(0); }, 900);
+    }
+  }, 900);
+}, 500);
+
+/* Scroll reveal */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.08 });
+document.querySelectorAll('.rv').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
